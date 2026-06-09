@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="あんしん通報">
+  <meta name="theme-color" content="#181818">
+  <title>あんしん通報</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── ホームタブ ── -->
+  <div id="tab-home" class="tab-pane">
+
+    <!-- 待機画面 -->
+    <div id="home-idle" class="scroll-view">
+      <div class="btn-zone">
+        <div class="sos-wrap">
+          <button id="sos-btn" class="sos-btn" aria-label="緊急通報ボタン">
+            <div class="hold-ring hidden" id="hold-ring"></div>
+            <span class="sos-kanji">非常</span>
+            <span class="sos-sub">EMERGENCY</span>
+          </button>
+        </div>
+        <div class="tap-dots hidden" id="tap-dots"></div>
+        <div class="btn-hint" id="btn-hint">３回タップで通報する</div>
+      </div>
+      <div class="quick-grid">
+        <button id="quick-btn1" class="quick-card quick-teal">
+          <span class="quick-icon">🏥</span>
+          <span class="quick-label" id="quick-label1">救急ネット</span>
+        </button>
+        <button id="quick-btn2" class="quick-card quick-blue">
+          <span class="quick-icon">👨‍👩‍👧</span>
+          <span class="quick-label" id="quick-label2">家族に連絡</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 発信中画面 -->
+    <div id="home-calling" class="hidden"></div>
+
+  </div>
+
+  <!-- ── 設定タブ ── -->
+  <div id="tab-settings" class="tab-pane hidden">
+    <!-- PIN or Settings form — rendered by JS -->
+  </div>
+
+  <!-- ── タブバー ── -->
+  <nav id="tab-bar">
+    <button class="tab-btn active" data-tab="home">
+      <span class="tab-icon">🆘</span>
+      <span class="tab-label">通報</span>
+    </button>
+    <button class="tab-btn" data-tab="settings">
+      <span class="tab-icon">⚙️</span>
+      <span class="tab-label">設定</span>
+    </button>
+  </nav>
+
+  <!-- ── PIN変更モーダル ── -->
+  <div id="pin-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-title" id="modal-pin-title">新しいPINを入力</div>
+      <div class="modal-sub" id="modal-pin-sub">4桁の数字を設定してください</div>
+      <div class="pin-dots" id="modal-dots">
+        <div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="pin-error" id="modal-pin-error"></div>
+      <div class="pin-pad" id="modal-pin-pad"></div>
+      <button id="modal-cancel-btn" class="pin-cancel-link">キャンセル</button>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

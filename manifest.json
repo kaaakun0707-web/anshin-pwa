@@ -1,0 +1,18 @@
+{
+  "name": "あんしん通報",
+  "short_name": "あんしん通報",
+  "description": "緊急時にワンタップで通報できるアプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#181818",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "../anshin-app/assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
